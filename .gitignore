@@ -1,5 +1,10 @@
+# project
 __pycache__
 .DS_store
 /build
 compile_flags.txt
 .clangd
+
+# research
+/research/cache
+/research/plots
