@@ -8,3 +8,7 @@ compile_flags.txt
 # research
 /research/cache
 /research/plots
+
+# Python package
+/dist
+*.egg.info

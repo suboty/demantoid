@@ -22,6 +22,9 @@ LIB_A = $(BUILD_DIR)/lib$(LIB_NAME).a
 LIB_SO = $(BUILD_DIR)/lib$(LIB_NAME).so
 HEADER = $(INCLUDE_DIR)/$(LIB_NAME).h
 
+PYTHON ?= python3
+POETRY ?= poetry
+
 # Library
 $(LIB_A): $(OBJ)
 	@$(AR) rcs $@ $^
@@ -72,3 +75,48 @@ install-dependencies: scripts/install-dependencies.sh
 
 generate-compile-flags: scripts/generate-compile-flags.sh
 	@./scripts/generate-compile-flags.sh
+
+# Python Package
+.PHONY: package-tools \
+        package-clean \
+        package-build \
+        package-check \
+        package-test \
+        publish-test \
+        publish \
+        version \
+        version-patch \
+        version-minor \
+        version-major
+
+package-tools:
+	$(PYTHON) -m pip install --upgrade build twine
+
+package-clean:
+	rm -rf dist build
+	rm -rf *.egg-info
+
+package-build: package-clean
+	$(PYTHON) -m build
+
+package-check: package-build
+	$(PYTHON) -m twine check --strict dist/*
+
+publish: package-check
+	$(PYTHON) -m twine upload \
+		--repository pypi dist/*
+
+version:
+	$(POETRY) version
+
+# 0.2.0 -> 0.2.1
+version-patch:
+	$(POETRY) version patch
+
+# 0.2.0 -> 0.3.0
+version-minor:
+	$(POETRY) version minor
+
+# 0.2.0 -> 1.0.0
+version-major:
+	$(POETRY) version major
