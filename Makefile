@@ -77,34 +77,34 @@ generate-compile-flags: scripts/generate-compile-flags.sh
 	@./scripts/generate-compile-flags.sh
 
 # Python Package
-.PHONY: package-tools \
+.PHONY: package-install \
         package-clean \
         package-build \
+        package-wheels \
         package-check \
-        package-test \
-        publish-test \
-        publish \
+        package-publish \
         version \
         version-patch \
         version-minor \
         version-major
 
-package-tools:
-	$(PYTHON) -m pip install --upgrade build twine
+package-install:
+	$(POETRY) install --with dev
 
 package-clean:
-	rm -rf dist build
-	rm -rf *.egg-info
+	rm -rf build dist wheelhouse
 
-package-build: package-clean
-	$(PYTHON) -m build
+package-build:
+	$(POETRY) run python -m build --wheel
 
-package-check: package-build
-	$(PYTHON) -m twine check --strict dist/*
+package-wheels:
+	$(POETRY) run python -m cibuildwheel --output-dir dist
 
-publish: package-check
-	$(PYTHON) -m twine upload \
-		--repository pypi dist/*
+package-check:
+	$(POETRY) run twine check --strict dist/*.whl
+
+package-publish: package-check
+	$(POETRY) publish
 
 version:
 	$(POETRY) version

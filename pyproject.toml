@@ -1,6 +1,6 @@
 [project]
 name = "demantoid"
-version = "0.2.0"
+version = "0.2.1"
 description = "A tiny library for recording evolutionary algorithm metrics into TimescaleDB"
 
 authors = [
@@ -10,27 +10,6 @@ authors = [
 license = "MIT"
 readme = "README.md"
 requires-python = ">=3.13"
-
-keywords = [
-    "evolutionary-algorithms",
-    "optimization",
-    "metrics",
-    "postgresql",
-    "timescaledb",
-    "benchmarking"
-]
-
-classifiers = [
-    "Development Status :: 3 - Alpha",
-    "Intended Audience :: Developers",
-    "Intended Audience :: Science/Research",
-    "Programming Language :: C",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
-    "Topic :: Scientific/Engineering",
-    "Topic :: Database"
-]
-
 dependencies = []
 
 [project.urls]
@@ -44,12 +23,36 @@ examples = [
     "numpy",
     "matplotlib"
 ]
-
-[tool.poetry]
-packages = [
-    {include = "demantoid"}
+research = [
+    "matplotlib",
+    "requests",
 ]
 
+[tool.poetry.group.dev.dependencies]
+build = "*"
+cibuildwheel = "*"
+twine = "*"
+
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["scikit-build-core>=0.11,<1"]
+build-backend = "scikit_build_core.build"
+
+[tool.scikit-build]
+wheel.packages = ["demantoid"]
+wheel.py-api = "py3"
+cmake.build-type = "Release"
+
+[tool.cibuildwheel]
+build = "cp313-*"
+skip = "*-musllinux_*"
+test-command = "python -c 'import demantoid'"
+
+[tool.cibuildwheel.linux]
+archs = ["native"]
+manylinux-x86_64-image = "manylinux_2_28"
+manylinux-aarch64-image = "manylinux_2_28"
+before-all = "dnf install -y libpq-devel"
+
+[tool.cibuildwheel.macos]
+archs = ["native"]
+environment = { MACOSX_DEPLOYMENT_TARGET = "13.0" }
