@@ -1,4 +1,4 @@
-# demantoid v0.1.0
+# demantoid v0.2.0
 
 A tiny library for recording evolutionary algorithm metrics into TimescaleDB.
 
