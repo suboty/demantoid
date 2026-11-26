@@ -26,6 +26,9 @@ examples = [
 research = [
     "matplotlib",
     "requests",
+    "psycopg[binary]",
+    "pandas",
+    "sqlalchemy"
 ]
 
 [tool.poetry.group.dev.dependencies]
