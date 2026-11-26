@@ -8,5 +8,6 @@ Now it`s available in:
 | OS | Platform |
 | - | - |
 | Linux | x86_64 |
+| Linux | ARM64 |
 | MacOS | ARM64 (Apple Silicon) |
 | MacOS | 	x86_64 (Intel) |
