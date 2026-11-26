@@ -55,4 +55,4 @@ before-all = "dnf install -y libpq-devel"
 
 [tool.cibuildwheel.macos]
 archs = ["native"]
-environment = { MACOSX_DEPLOYMENT_TARGET = "13.0" }
+environment = { MACOSX_DEPLOYMENT_TARGET = "15.0" }
