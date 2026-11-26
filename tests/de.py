@@ -7,6 +7,8 @@ MAX_BEST_VALUE = 1000000.0
 POP_SIZE = 10
 DIM = 3
 RUNS = 20
+CR = 0.9
+F = 0.5
 
 
 def fitness_function(x1: int, x2: int, x3: int) -> float:
@@ -37,8 +39,8 @@ def run_de(experiment_info_str: str) -> bool:
 
     for i_run in range(RUNS):
         best_value = MAX_BEST_VALUE
-        CR = 0.25
-        F = 0.25
+
+        tests_ok *= demantoid.create_run(demantoid_conn, "pop_size=100 F=0.5 CR=0.9")
 
         population = [[random.randint(0, 100) for _ in range(DIM)] for _ in range(POP_SIZE)]
         pop_values = [0.0] * POP_SIZE
@@ -65,16 +67,14 @@ def run_de(experiment_info_str: str) -> bool:
                 pop_values[i_pop] = trial_value
 
         for i in range(POP_SIZE):
+            demantoid.add_metric(
+                demantoid_conn,
+                i_run,
+                "fitness",
+                pop_values[i]
+            )
             best_value = min(best_value, pop_values[i])
 
         best_values[i_run] = best_value
-
-        tests_ok *= demantoid.add_metric(
-            demantoid_conn,
-            i_run,
-            -1,
-            "test fitness best in population",
-            best_values[i_run]
-        )
 
     return tests_ok

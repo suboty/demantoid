@@ -9,6 +9,8 @@ const float MAX_BEST_VALUE = 1000000.0;
 const int POP_SIZE = 10;
 const int DIM = 3;
 const int RUNS = 20;
+const float CR = 0.9f;
+const float F = 0.5f;
 
 float fitness_function(int x1, int x2, int x3) {
     return sinf((float)(x1 * x2) - (float)x3);
@@ -45,8 +47,8 @@ bool run_de(const char *experiment_info_str) {
         float best_value = MAX_BEST_VALUE;
         float population[DIM][POP_SIZE];
         float pop_values[POP_SIZE];
-        const float CR = 0.25f;
-        const float F = 0.25f;
+
+        tests_ok *= create_run(demantoid_conn, "pop_size=100 F=0.5 CR=0.9");
 
         for (int i_dim = 0; i_dim < DIM; i_dim++)
             for (int i_el = 0; i_el < POP_SIZE; i_el++)
@@ -84,19 +86,17 @@ bool run_de(const char *experiment_info_str) {
             }
         }
 
-        for (int i = 0; i < POP_SIZE; i++)
+        for (int i = 0; i < POP_SIZE; i++) {
+            add_metric(
+                demantoid_conn,
+                i_run,
+                "fitness",
+                pop_values[i]
+            );
             if (pop_values[i] < best_value)
                 best_value = pop_values[i];
-
+        }
         best_values[i_run] = best_value;
-
-        tests_ok *= add_metric(
-            demantoid_conn,
-            i_run,
-            -1,
-            "test fitness best in population",
-            best_values[i_run]
-        );
     }
 
     return tests_ok;
