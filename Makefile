@@ -100,6 +100,10 @@ package-build:
 package-wheels:
 	$(POETRY) run python -m cibuildwheel --output-dir dist
 
+package-download:
+	mkdir -p wheelhouse
+	gh run download --pattern "wheels-*" --dir wheelhouse
+
 package-check:
 	$(POETRY) run twine check --strict dist/*.whl
 

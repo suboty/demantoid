@@ -12,3 +12,8 @@ compile_flags.txt
 # Python package
 /dist
 *.egg.info
+/wheelhouse
+
+# examples
+/examples/.build
+/examples/.venv
