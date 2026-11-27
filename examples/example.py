@@ -83,7 +83,7 @@ def main():
             set_batch_size(conn, 100),
             'set_batch_size failed'
         )
-        for population in (25, 50, 100):
+        for population in (250, 500, 1000):
             optimize(conn, population)
     finally:
         demantoid_close(conn)

@@ -26,9 +26,13 @@ void check(bool ok, const char* message) {
         throw runtime_error(message);
 }
 
-void optimize(DemantoidConn* conn, int n) {
-    const int dimension = 10, iterations = 200, seed = 42;
-    const double F = 0.5, CR = 0.9;
+void optimize(
+    DemantoidConn* conn,
+    int n,
+    double F,
+    double CR
+) {
+    const int dimension = 10, iterations = 2000, seed = 42;
 
     mt19937 rng(seed);
     uniform_real_distribution<double> initial(-5.12, 5.12), unit(0, 1);
@@ -44,7 +48,8 @@ void optimize(DemantoidConn* conn, int n) {
     }
 
     string params = "algorithm=DE population_size=" + to_string(n)
-        + " dimension=10 iterations=200 seed=42 F=0.5 CR=0.9";
+        + " dimension=10 iterations=2000 seed=42 F=" + to_string(F)
+        + " CR=" + to_string(CR);
 
     check(
         create_run(conn, params.c_str()),
@@ -146,8 +151,15 @@ int main() {
             set_batch_size(conn.get(), 100),
             "set_batch_size failed"
         );
-        for (int n : {25, 50, 100})
-            optimize(conn.get(), n);
+        for (int n : {250, 500, 1000})
+            for (double F : {0.5, 0.2, 0.45})
+                for (double CR : {0.9, 0.95, 0.99})
+                    optimize(
+                        conn.get(),
+                        n,
+                        F,
+                        CR
+                    );
 
     } catch (const exception& e) {
         cerr << e.what() << '\n';
