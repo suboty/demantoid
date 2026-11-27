@@ -1,0 +1,56 @@
+@startuml
+
+title Demantoid Data Model
+
+left to right direction
+
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #64748B
+
+skinparam entity {
+    BackgroundColor #F0FDF4
+    BorderColor #059669
+    FontColor #1E293B
+}
+
+entity "demantoid_experiments" as experiments {
+    * id : BIGINT <<PK>>
+    --
+    * name : TEXT <<UNIQUE>>
+    * created_at : TIMESTAMPTZ
+}
+
+entity "demantoid_runs" as runs {
+    * id : BIGINT <<PK>>
+    --
+    * experiment_id : BIGINT <<FK>>
+    * parameters : JSONB
+    * started_at : TIMESTAMPTZ
+    finished_at : TIMESTAMPTZ
+}
+
+entity "demantoid_metrics" as metrics <<Hypertable>> {
+    * time : TIMESTAMPTZ
+    * run_id : BIGINT <<FK>>
+    * pop_id : INTEGER
+    * metric_name : TEXT
+    * metric_value : DOUBLE PRECISION
+}
+
+experiments ||--o{ runs : contains
+runs ||--o{ metrics : produces
+
+note bottom of runs
+    Flexible algorithm configuration
+    stored as JSONB
+end note
+
+note bottom of metrics
+    Time-based partitioning
+    Time-series aggregation
+    Continuous aggregates
+end note
+
+@enduml

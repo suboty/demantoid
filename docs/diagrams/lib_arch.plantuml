@@ -1,0 +1,97 @@
+@startuml
+
+title Demantoid Architecture
+
+left to right direction
+
+skinparam backgroundColor transparent
+skinparam shadowing false
+skinparam ArrowColor #64748B
+skinparam ArrowThickness 1.5
+skinparam linetype ortho
+skinparam componentStyle rectangle
+
+skinparam component {
+    BackgroundColor #F8FAFC
+    BorderColor #94A3B8
+    FontColor #1E293B
+}
+
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor #059669
+    FontColor #065F46
+    FontStyle bold
+}
+
+package "Evolutionary Algorithms" {
+
+    component "C / C++\nAlgorithms" as cpp
+    component "Python\nAlgorithms" as python
+
+    cpp -[hidden]right- python
+}
+
+component "Python Wrapper\n(ctypes)" as wrapper #EEF2FF
+
+package "Demantoid · C Core" {
+
+    component "Public C API" as api #D1FAE5
+
+    component "Experiment\nManagement" as experiments
+    component "Run\nManagement" as runs
+    component "Metric\nBuffer" as buffer
+
+    package "Metric Writers" {
+
+        component "INSERT" as insert #ECFDF5
+        component "BATCH INSERT" as batch #ECFDF5
+        component "COPY TEXT" as copy_text #ECFDF5
+        component "COPY BINARY" as copy_binary #ECFDF5
+
+        insert -[hidden]right- batch
+        batch -[hidden]right- copy_text
+        copy_text -[hidden]right- copy_binary
+    }
+
+    api --> experiments
+    api --> runs
+    api --> buffer
+
+    experiments -[hidden]right- runs
+    runs -[hidden]right- buffer
+
+    api --> insert : Direct write
+
+    buffer --> batch
+    buffer --> copy_text
+    buffer --> copy_binary
+}
+
+component "libpq\nPostgreSQL Client Library" as libpq
+
+database "TimescaleDB" as db #FFFBEB {
+
+    component "Experiments" as exp_table
+    component "Runs\n(JSONB)" as run_table
+    component "Metrics\n(Hypertable)" as metric_table
+
+    exp_table -[hidden]right- run_table
+    run_table -[hidden]right- metric_table
+}
+
+cpp --> api
+python --> wrapper
+wrapper --> api
+
+experiments --> libpq
+runs --> libpq
+
+insert --> libpq
+batch --> libpq
+copy_text --> libpq
+copy_binary --> libpq
+
+libpq --> db : PostgreSQL Protocol
+
+@enduml
