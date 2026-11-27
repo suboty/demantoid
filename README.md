@@ -1,3 +1,14 @@
+[![PyPI](https://img.shields.io/pypi/v/demantoid?style=flat-square&color=059669)](https://pypi.org/project/demantoid/)
+[![Downloads](https://img.shields.io/pepy/dt/demantoid?style=flat-square&color=059669)](https://pepy.tech/project/demantoid)
+[![License](https://img.shields.io/github/license/suboty/demantoid?style=flat-square&color=059669)](https://github.com/suboty/demantoid/blob/main/LICENSE)
+
+![C](https://img.shields.io/badge/C-C11-059669?style=flat-square&logo=c&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.13+-059669?style=flat-square&logo=python&logoColor=white)
+![TimescaleDB](https://img.shields.io/badge/Database-TimescaleDB-059669?style=flat-square)
+
+[![Build](https://img.shields.io/github/actions/workflow/status/suboty/demantoid/build.yml?style=flat-square)](https://github.com/suboty/demantoid/actions)
+[![Contributions](https://img.shields.io/badge/Contributions-Welcome-059669?style=flat-square)](https://github.com/suboty/demantoid/issues)
+
 <img src="assets/logo.png">
 
 # demantoid v0.2.1
