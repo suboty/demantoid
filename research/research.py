@@ -116,12 +116,18 @@ def plot_convergence():
             color=color,
             alpha=0.15,
         )
-    ax.set(
-        title="Convergence Across Independent Runs",
-        xlabel="Generation",
-        ylabel="Best fitness",
+    ax.set_title(
+        "Convergence Across Independent Runs",
+        fontsize=22,
+        fontweight="bold",
     )
-    ax.legend()
+    ax.set_xlim(0, 200)
+    ax.set_xticks(np.arange(0, 201, 25))
+    ax.set_xlabel("Generation", fontsize=16)
+    ax.set_ylabel("Best fitness", fontsize=16)
+    ax.tick_params(axis="both", labelsize=14)
+    ax.legend(fontsize=20)
+    fig.set_size_inches(18.5, 6.5)
     save_figure(fig, "convergence")
 
 

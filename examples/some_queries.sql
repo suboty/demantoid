@@ -28,7 +28,7 @@ select
 	metric_name,
 	round(metric_value::numeric, 2) as metric_value
 from demantoid_metrics
-where dm.run_id = 1
+where run_id = 1
 order by 1, 2, 3
 limit 30
 ;
