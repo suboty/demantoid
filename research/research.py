@@ -371,7 +371,7 @@ if __name__ == '__main__':
         )
 
     plt.subplots_adjust(wspace=1.0)
-    fig.savefig(Path('plots', 'languages.png'), dpi=300, bbox_inches='tight')
+    fig.savefig(Path('research', 'plots', 'languages.png'), dpi=300, bbox_inches='tight')
 
     plot_population_fitness()
     plot_convergence()
